@@ -1,0 +1,115 @@
+/* CONTAINERS */
+.main_container {
+    display: grid;
+    grid-template-columns: 3fr 4fr;
+}
+
+.header-items-one {
+    display: grid;
+    grid-template-columns:3% 97%;
+    grid-template-areas: 'header-image' 'header-text' 
+                'header-tagline';
+}
+
+.header-logo-container {
+    display: grid;
+    justify-content: center;
+    align-content: center;
+    padding-left: 35px;
+}
+
+.main_post_container {
+    margin-left: 50px;
+    width: 600px;
+    align-content: center;
+    justify-content: center;
+}
+
+.post_details_container {
+    width: 600px;
+}
+
+.author_info_container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+
+/* for the line breaks */
+.cool-break {
+    display: block;
+    height: 2px;
+    width: 600px;
+    background: linear-gradient(90deg, red , blue);
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from{opacity: 0.5;}
+    to{opacity: 1;}
+}
+
+
+/* ELEMENTS */
+h1 {
+    padding: 2.5px;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    grid-area: header-text;
+    margin-top: 5px;
+    margin-left: 50px;
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 25px;
+}
+
+li {
+    padding: 10px;
+}
+
+
+/* CLASSES */
+.header-tagline {
+    margin-top: 5px;
+    margin-left: 50px;
+    grid-area: header-tagline;
+}
+
+.edit-post-button {
+    width: 70px;
+    height: 30px;
+}
+
+.edit-post-button:hover {
+    background-color: red;
+    cursor: pointer;
+}
+
+
+/* IMAGES */
+.header-logo {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    grid-area: header-image;
+}
+
+.blog_image {
+    height: 200px;
+    width: 600px;
+}
+
+.users_image {
+    height: 30px;
+    width: 30px;
+    border-radius: 50%;
+}
+
+
