@@ -1,7 +1,6 @@
 from django.urls import path
 
-from .views import users_view
+from .views import about_user
 
 urlpatterns = [
-    path('', users_view, name='users_view')
 ]

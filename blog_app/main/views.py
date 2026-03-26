@@ -13,3 +13,4 @@ def home_view(request):
         'blog_users': blog_users,
     }
     return render(request, 'main/home.html', context)
+
