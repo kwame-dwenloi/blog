@@ -1,37 +1,14 @@
 {% extends 'base/base.html' %}
 {% load static %}
 
-{% block 'title' %} Home | Bless Blogs {% endblock %}
+{% block title %} Home | Bless Blogs {% endblock %}
 
 {% block style %}
 <link rel='stylesheet' href="{% static 'css/style.css' %}" />
 {% endblock %}
 
 
-{% block 'body' %}
-    {% comment %} HEADER {% endcomment %}
-    <div class="major-main-container">
-        <div class="main_container">
-            <div class="header-items-one">
-                <div class='header-logo-container'>
-                    <img src="{% static 'images/my_pic.png' %}" alt="logo" class="header-logo" />    
-                </div>
-                <div>
-                    <h1>Bless Blogs</h1>
-                    <p class='header-tagline'>...Home of trending news</p>
-                </div>
-            </div>
-            <div class="header-items-two">
-                <ul class="">
-                    <li class="header-sub-items">Home</li>
-                    <li class="header-sub-items">Trending</li>
-                    <li class="header-sub-items">Search</li>
-                    <li class="header-sub-items">Post Now</li>
-                    <li class="header-sub-items">Contact Us</li>                
-                </ul>
-            </div>
-        </div>
-    </div>
+{% block body %}    
 
     {% comment %} MAIN SECTION  {% endcomment %}
     <div>
@@ -55,7 +32,10 @@
 
                     <div class="author_info_container"> 
                         <img src="{{ blog_material.user.user_image.url }}" alt="users image" class="users_image" />
-                        <p class="post_author">By <a href="{% url 'about-user' users_id=blog_material.user.user_id %}">{{ blog_material.user.username }}</a> on {{ blog_material.user.date_created }}</p>
+                        <p class="post_author">By 
+                            <a href="{% url 'about-user' users_id=blog_material.user.user_id %}">{{ blog_material.user.username }}</a> 
+                            on {{ blog_material.user.date_created }}
+                        </p>
                         <p class="">Last updated on {{ blog_material.last_updated }}</p>
                         
                         <svg id="like-button-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="black" class="bi bi-heart"
