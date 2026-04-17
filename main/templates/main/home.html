@@ -42,9 +42,15 @@
                 {% for blog_material in blog_materials %}
                 <div class="sub-main-post-cont">
                     <div class="post_details_container">
-                        <h2>{{ blog_material.blog_heading }}</h2>
-                        <img src="{{ blog_material.blog_image.url }}" alt="matching image" class="blog_image" />
-                        <p class="blog_text">{{ blog_material.blog_text }}</p>
+                        <div class="blog-heading-div">
+                           <h2>{{ blog_material.blog_heading }} .Let's discuss man. Sometimes, you guys amaze it</h2> 
+                        </div>
+                        <div class="blog-image-div">
+                            <img src="{{ blog_material.blog_image.url }}" alt="matching image" class="blog_image" />
+                        </div>
+                        <div class="blog-main-text-div">
+                           <p class="blog_text">{{ blog_material.blog_text }}</p> 
+                        </div> 
                     </div>
 
                     <div class="author_info_container"> 
