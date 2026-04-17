@@ -1,9 +1,22 @@
+{% extends 'base/base.html' %}
 {% load static %}
 
-<img src="{{ author_info.user_image.url }}" alt='author-image'>
-<p>{{ author_info.user_fullname }}</p>
+{% block title %} About {{ author_info.user_fullname }} {% endblock %}
+
+{% block style %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}"/>
+{% endblock %}
 
 
+{% block body %}
+<div class="users-main-container">
+
+    <img src="{{ author_info.user_image.url }}" alt='author-image' class="author-image">
+    <p>{{ author_info.user_fullname }}</p>
+</div>
+
+
+{% endblock %}
 
 
 
