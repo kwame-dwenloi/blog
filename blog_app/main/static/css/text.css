@@ -1,3 +1,9 @@
 .blog_text {
     text-overflow: ellipsis;
 }
+
+.trending-post-text {
+    padding-left: 80px;
+    margin-top: 10px;
+    font-size: 1.5rem;
+}

@@ -3,63 +3,68 @@
 
 {% block 'title' %} Home | Bless Blogs {% endblock %}
 
+{% block style %}
+<link rel='stylesheet' href="{% static 'css/style.css' %}" />
+{% endblock %}
+
+
 {% block 'body' %}
     {% comment %} HEADER {% endcomment %}
-    <div class="main_container">
-        <div class="header-items-one">
-            <div class='header-logo-container'>
-                <img src="{% static 'images/my_pic.png' %}" alt="logo" class="header-logo" />    
+    <div class="major-main-container">
+        <div class="main_container">
+            <div class="header-items-one">
+                <div class='header-logo-container'>
+                    <img src="{% static 'images/my_pic.png' %}" alt="logo" class="header-logo" />    
+                </div>
+                <div>
+                    <h1>Bless Blogs</h1>
+                    <p class='header-tagline'>...Home of trending news</p>
+                </div>
             </div>
-            <div>
-                <h1>Bless Blogs</h1>
-                <p class='header-tagline'>...Home of trending news</p>
+            <div class="header-items-two">
+                <ul class="">
+                    <li class="header-sub-items">Home</li>
+                    <li class="header-sub-items">Trending</li>
+                    <li class="header-sub-items">Search</li>
+                    <li class="header-sub-items">Post Now</li>
+                    <li class="header-sub-items">Contact Us</li>                
+                </ul>
             </div>
-        </div>
-        <div class="header-items-two">
-            <ul class="">
-                <li>Home</li>
-                <li>Trending</li>
-                <li>Search</li>
-                <li>Post Now</li>
-                <li>Contact Us</li>                
-            </ul>
         </div>
     </div>
-    
+
     {% comment %} MAIN SECTION  {% endcomment %}
     <div>
-        <h1>Trending Post</h1>
+        <h2 class="trending-post-text">Trending Post</h2>
         {% if blog_materials %}
-            {% for blog_material in blog_materials %}
+            
             <div class="main_post_container">
-                <div class="post_details_container">
-                    <h2>{{ blog_material.blog_heading }}</h2>
-                    <img src="{{ blog_material.blog_image.url }}" alt="matching image" class="blog_image" />
-                    <p class="blog_text">{{ blog_material.blog_text }}</p>
+                {% for blog_material in blog_materials %}
+                <div class="sub-main-post-cont">
+                    <div class="post_details_container">
+                        <h2>{{ blog_material.blog_heading }}</h2>
+                        <img src="{{ blog_material.blog_image.url }}" alt="matching image" class="blog_image" />
+                        <p class="blog_text">{{ blog_material.blog_text }}</p>
+                    </div>
+
+                    <div class="author_info_container"> 
+                        <img src="{{ blog_material.user.user_image.url }}" alt="users image" class="users_image" />
+                        <p class="post_author">By <a href="{% url 'about-user' users_id=blog_material.user.user_id %}">{{ blog_material.user.username }}</a> on {{ blog_material.user.date_created }}</p>
+                        <p class="">Last updated on {{ blog_material.last_updated }}</p>
+                        
+                        <svg id="like-button-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="black" class="bi bi-heart"
+                            viewBox="0 0 16 16" >
+                            <path
+                                d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z">
+                            </path>
+                        </svg>
+                        {% if blog_material.user.user_profile.id == request.user.id %}
+                            <button class="edit-post-button">Edit Post</button>
+                        {% endif %}
+                    </div> 
                 </div>
-
-                <div class="author_info_container">
-                    <img src="{{ blog_material.user.user_image.url }}" alt="users image" class="users_image" />
-                    <p class="post_author">By <a href="{% url 'about-user' users_id=blog_material.user.user_id %}">{{ blog_material.user.username }}</a> on {{ blog_material.user.date_created }}</p>
-                    <p class="">Last updated on {{ blog_material.last_updated }}</p>
-                    
-                    <svg id="like-button-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="black" class="bi bi-heart"
-                        viewBox="0 0 16 16" >
-                        <path
-                            d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z">
-                        </path>
-                    </svg>
-                    {% if blog_material.user.user_profile.id == request.user.id %}
-                        <button class="edit-post-button">Edit Post</button>
-                    {% endif %}
-                </div>
-                
-
-
-                
-                <div class="cool-break"></div>
-            </div>
-            {% endfor %}
+               {% endfor %} 
+            </div>  
         {% else %}
             <p>No trending posts now. Come back later!</p>
         {% endif %}
